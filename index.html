@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر الدراجات النارية الصينية</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+            animation: slideDown 0.6s ease;
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            background: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .bikes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .bike-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            animation: fadeIn 0.6s ease forwards;
+            opacity: 0;
+        }
+
+        .bike-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .bike-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 100px;
+            color: white;
+            overflow: hidden;
+        }
+
+        .bike-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .bike-info {
+            padding: 25px;
+        }
+
+        .bike-name {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .bike-type {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-bottom: 15px;
+        }
+
+        .bike-specs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 15px;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+
+        .spec {
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .spec-label {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 3px;
+        }
+
+        .price {
+            font-size: 1.8em;
+            color: #667eea;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .price-original {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 0.9em;
+            margin-left: 10px;
+        }
+
+        .description {
+            font-size: 0.9em;
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            font-size: 0.95em;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .search-section {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .search-box {
+            width: 100%;
+            max-width: 400px;
+            padding: 15px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1em;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .empty-state {
+            text-align: center;
+            color: white;
+            padding: 50px;
+            font-size: 1.2em;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .bike-card:nth-child(1) { animation-delay: 0.1s; }
+        .bike-card:nth-child(2) { animation-delay: 0.2s; }
+        .bike-card:nth-child(3) { animation-delay: 0.3s; }
+        .bike-card:nth-child(4) { animation-delay: 0.4s; }
+        .bike-card:nth-child(5) { animation-delay: 0.5s; }
+        .bike-card:nth-child(6) { animation-delay: 0.6s; }
+
+        footer {
+            text-align: center;
+            color: white;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .rating {
+            color: #ffc107;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏍️ متجر الدراجات النارية الصينية</h1>
+            <p>أفضل الدراجات بأسعار منافسة</p>
+        </header>
+
+        <div class="search-section">
+            <input type="text" id="searchBox" class="search-box" placeholder="ابحث عن دراجة...">
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active" data-filter="الكل">الكل</button>
+            <button class="filter-btn" data-filter="رياضية">رياضية</button>
+            <button class="filter-btn" data-filter="كروزر">كروزر</button>
+            <button class="filter-btn" data-filter="ترابية">ترابية</button>
+            <button class="filter-btn" data-filter="سكوتر">سكوتر</button>
+        </div>
+
+        <div class="bikes-grid" id="bikesGrid">
+            <!-- سيتم ملء هذا من JavaScript -->
+        </div>
+
+        <footer>
+            <p>© 2024 متجر الدراجات النارية الصينية - جميع الحقوق محفوظة</p>
+            <p>📱 للتواصل والاستفسار</p>
+        </footer>
+    </div>
+
+    <script>
+        const bikes = [
+            {
+                id: 1,
+                name: "جيان ماستر 250",
+                type: "رياضية",
+                engine: "250cc",
+                power: "20 حصان",
+                speed: "145 كم/س",
+                weight: "150 كغ",
+                price: 2500,
+                originalPrice: 3000,
+                description: "دراجة رياضية قوية بمحرك 4 سيلندر توين سبارك",
+                emoji: "🏍️",
+                rating: 4.5
+            },
+            {
+                id: 2,
+                name: "يونلين هارلي",
+                type: "كروزر",
+                engine: "150cc",
+                power: "15 حصان",
+                speed: "120 كم/س",
+                weight: "140 كغ",
+                price: 1800,
+                originalPrice: 2200,
+                description: "دراجة كروزر كلاسيكية براقة مريحة جداً",
+                emoji: "🏍️",
+                rating: 4.3
+            },
+            {
+                id: 3,
+                name: "لونتشين إكس2",
+                type: "ترابية",
+                engine: "110cc",
+                power: "9 حصان",
+                speed: "100 كم/س",
+                weight: "120 كغ",
+                price: 1200,
+                originalPrice: 1500,
+                description: "دراجة ترابية خفيفة الوزن وقوية للطرق الوعرة",
+                emoji: "🏍️",
+                rating: 4.2
+            },
+            {
+                id: 4,
+                name: "تيانجيان سكوتر 50",
+                type: "سكوتر",
+                engine: "50cc",
+                power: "4 حصان",
+                speed: "50 كم/س",
+                weight: "100 كغ",
+                price: 700,
+                originalPrice: 900,
+                description: "سكوتر اقتصادي وسهل الاستخدام للمدينة",
+                emoji: "🛵",
+                rating: 4.0
+            },
+            {
+                id: 5,
+                name: "شانغهاي سوبر 300",
+                type: "رياضية",
+                engine: "300cc",
+                power: "25 حصان",
+                speed: "160 كم/س",
+                weight: "165 كغ",
+                price: 3200,
+                originalPrice: 3800,
+                description: "دراجة رياضية متقدمة بتكنولوجيا حديثة وأداء عالي",
+                emoji: "🏍️",
+                rating: 4.7
+            },
+            {
+                id: 6,
+                name: "لايفان كراجر 200",
+                type: "كروزر",
+                engine: "200cc",
+                power: "18 حصان",
+                speed: "130 كم/س",
+                weight: "155 كغ",
+                price: 2000,
+                originalPrice: 2500,
+                description: "كروزر فاخرة بتجهيزات متقدمة وراحة عالية",
+                emoji: "🏍️",
+                rating: 4.4
+            },
+            {
+                id: 7,
+                name: "هواشينج ترابي 125",
+                type: "ترابية",
+                engine: "125cc",
+                power: "11 حصان",
+                speed: "110 كم/س",
+                weight: "130 كغ",
+                price: 1400,
+                originalPrice: 1700,
+                description: "دراجة ترابية احترافية للرحلات والمغامرات",
+                emoji: "🏍️",
+                rating: 4.3
+            },
+            {
+                id: 8,
+                name: "غيلريك سكوتر 100",
+                type: "سكوتر",
+                engine: "100cc",
+                power: "8 حصان",
+                speed: "80 كم/س",
+                weight: "110 كغ",
+                price: 1000,
+                originalPrice: 1300,
+                description: "سكوتر متوسط بأداء ممتاز واقتصاد في الوقود",
+                emoji: "🛵",
+                rating: 4.2
+            },
+            {
+                id: 9,
+                name: "زونقشان درفت 250",
+                type: "رياضية",
+                engine: "250cc",
+                power: "22 حصان",
+                speed: "150 كم/س",
+                weight: "160 كغ",
+                price: 2700,
+                originalPrice: 3200,
+                description: "دراجة رياضية عالية الجودة مع مواصفات احترافية",
+                emoji: "🏍️",
+                rating: 4.6
+            }
+        ];
+
+        let currentFilter = 'الكل';
+        let currentSearch = '';
+
+        function renderBikes(filteredBikes) {
+            const bikesGrid = document.getElementById('bikesGrid');
+            bikesGrid.innerHTML = '';
+
+            if (filteredBikes.length === 0) {
+                bikesGrid.innerHTML = '<div class="empty-state" style="grid-column: 1/-1;">لا توجد دراجات مطابقة للبحث</div>';
+                return;
+            }
+
+            filteredBikes.forEach(bike => {
+                const bikeCard = document.createElement('div');
+                bikeCard.className = 'bike-card';
+                bikeCard.innerHTML = `
+                    <div class="bike-image">${bike.emoji}</div>
+                    <div class="bike-info">
+                        <div class="bike-name">${bike.name}</div>
+                        <span class="bike-type">${bike.type}</span>
+                        <div class="rating">⭐ ${bike.rating}/5</div>
+                        <p class="description">${bike.description}</p>
+                        
+                        <div class="bike-specs">
+                            <div class="spec">
+                                <div class="spec-label">المحرك</div>
+                                <div>${bike.engine}</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-label">القوة</div>
+                                <div>${bike.power}</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-label">السرعة</div>
+                                <div>${bike.speed}</div>
+                            </div>
+                            <div class="spec">
+                                <div class="spec-label">الوزن</div>
+                                <div>${bike.weight}</div>
+                            </div>
+                        </div>
+                        
+                        <div class="price">
+                            $${bike.price.toLocaleString()}
+                            <span class="price-original">$${bike.originalPrice.toLocaleString()}</span>
+                        </div>
+                        
+                        <div class="action-buttons">
+                            <button class="btn btn-primary" onclick="addToCart(${bike.id})">أضف للسلة</button>
+                            <button class="btn btn-secondary" onclick="viewDetails(${bike.id})">التفاصيل</button>
+                        </div>
+                    </div>
+                `;
+                bikesGrid.appendChild(bikeCard);
+            });
+        }
+
+        function filterBikes() {
+            let filtered = bikes;
+
+            if (currentFilter !== 'الكل') {
+                filtered = filtered.filter(bike => bike.type === currentFilter);
+            }
+
+            if (currentSearch) {
+                filtered = filtered.filter(bike => 
+                    bike.name.includes(currentSearch) || 
+                    bike.type.includes(currentSearch)
+                );
+            }
+
+            renderBikes(filtered);
+        }
+
+        // إضافة مستمعي الأحداث للفلاتر
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                currentFilter = this.dataset.filter;
+                filterBikes();
+            });
+        });
+
+        // مستمع البحث
+        document.getElementById('searchBox').addEventListener('input', function(e) {
+            currentSearch = e.target.value;
+            filterBikes();
+        });
+
+        // دوال الأزرار
+        function addToCart(bikeId) {
+            const bike = bikes.find(b => b.id === bikeId);
+            alert(`تم إضافة ${bike.name} إلى السلة! 🎉`);
+        }
+
+        function viewDetails(bikeId) {
+            const bike = bikes.find(b => b.id === bikeId);
+            alert(`تفاصيل ${bike.name}\n\nالمحرك: ${bike.engine}\nالقوة: ${bike.power}\nالسرعة: ${bike.speed}\nالوزن: ${bike.weight}\nالسعر: $${bike.price}`);
+        }
+
+        // تحميل البيانات الأولية
+        renderBikes(bikes);
+    </script>
+</body>
+</html>
